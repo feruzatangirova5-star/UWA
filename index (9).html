@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UWA</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#f7f5fb;--card:#fff;--ink:#231942;--mute:#645b7d;--main:#5b2a86;--line:#ddd5ea;--sun:#ffd166}
+@media(prefers-color-scheme:dark){:root{--bg:#17121f;--card:#221b2e;--ink:#f1ecf8;--mute:#b4a9c8;--main:#9d6bd0;--line:#3a3049;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:20px 16px 32px}
+h1{margin:0;font-size:28px;line-height:1.2}
+p{color:var(--mute);margin:8px 0 16px}
+.sos{background:var(--sun);color:#231942;border-radius:10px;padding:12px;margin-bottom:20px}
+.sos a{color:#231942;font-weight:700}
+fieldset{border:0;padding:0;margin:0 0 16px}
+legend,label.t{font-weight:600;display:block;margin-bottom:8px}
+.opt{display:flex;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:12px;margin-bottom:8px}
+.opt:has(:checked){border-color:var(--main)}
+input[type=radio]{accent-color:var(--main)}
+textarea{width:100%;min-height:120px;border:2px solid var(--line);border-radius:10px;padding:12px;font:inherit;background:var(--card);color:var(--ink)}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:var(--main);color:#fff;font:600 16px system-ui;margin-top:12px}
+#msg{font-weight:600;color:var(--ink)}
+</style></head><body><main>
+<h1>UWA: ayollar uchun ko‘mak</h1>
+<p>Savolingizni yozing, jamoamiz Telegramda javob beradi.</p>
+<div class="sos">Xavf ostidamisiz? Hoziroq qo‘ng‘iroq qiling: <a href="tel:102">102</a>, <a href="tel:112">112</a> yoki ishonch telefoni <a href="tel:1146">1146</a>.</div>
+<fieldset><legend>Qanday yordam kerak?</legend>
+<label class="opt"><input type="radio" name="k" value="Huquqiy" checked>Huquqiy maslahat</label>
+<label class="opt"><input type="radio" name="k" value="Psixologik">Psixologik yordam</label>
+<label class="opt"><input type="radio" name="k" value="Moliyaviy">Moliyaviy maslahat</label>
+</fieldset>
+<label class="t" for="q">Vaziyatingiz</label>
+<textarea id="q" maxlength="800" placeholder="Ism-familiya va pasport ma’lumotini yozmang"></textarea>
+<p>Tugmani bosgach, Telegram chati ochiladi. Xabarni o‘sha yerda o‘zingiz yuborasiz.</p>
+<button id="send">Savolni yuborish</button>
+<p id="msg" role="status"></p>
+</main>
+<script>
+// Savollar shu username’ga yuboriladi
+const ADMIN = 'english_rano';
+
+const tg = window.Telegram && window.Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+document.getElementById('send').onclick = () => {
+  const matn = document.getElementById('q').value.trim();
+  const msg = document.getElementById('msg');
+  if (matn.length < 10) { msg.textContent = 'Kamida 10 ta belgi yozing.'; return; }
+  const tur = document.querySelector('input[name=k]:checked').value;
+  const url = 'https://t.me/' + ADMIN + '?text=' + encodeURIComponent('UWA, ' + tur + ' yordam:\n' + matn);
+  msg.textContent = 'Ochilgan chatda yuborish tugmasini bosing.';
+  if (tg && tg.platform && tg.platform !== 'unknown') tg.openTelegramLink(url);
+  else window.location.href = url;
+};
+</script></body></html>
